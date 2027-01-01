@@ -38,7 +38,7 @@ class Import2023Test extends EducacensoTestCase
         $legacySchool = LegacySchool::first();
         $this->assertEquals('{6}', $legacySchool->formas_contratacao_parceria_escola_secretaria_municipal);
 
-        [$schoolClasses01, $schoolClasses02] = $legacySchool->schoolClasses;
+        [$schoolClasses01, $schoolClasses02] = $this->schoolClassesInImportOrder($legacySchool);
 
         $this->assertEquals(1, $schoolClasses01->classe_com_lingua_brasileira_sinais);
         $this->assertEquals(2, $schoolClasses02->classe_com_lingua_brasileira_sinais);
