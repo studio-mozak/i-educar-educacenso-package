@@ -32,6 +32,7 @@ use Database\Factories\DistrictFactory;
 use Database\Factories\LegacyUserFactory;
 use Database\Factories\StateFactory;
 use iEducar\Packages\Educacenso\Providers\EducacensoProvider;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Foundation\Testing\WithoutMiddleware;
 use PHPUnit\Framework\Attributes\Depends;
@@ -193,7 +194,7 @@ abstract class EducacensoTestCase extends TestCase
         $this->assertNotNull($legacySchool->schoolClasses);
         $this->assertCount(2, $legacySchool->schoolClasses);
 
-        [$schoolClasses01, $schoolClasses02] = $legacySchool->schoolClasses;
+        [$schoolClasses01, $schoolClasses02] = $this->schoolClassesInImportOrder($legacySchool);
 
         $this->assertEquals($this->user->cod_usuario, $schoolClasses01->ref_usuario_cad);
         $this->assertEquals($legacySchool->cod_escola, $schoolClasses01->ref_ref_cod_escola);
@@ -463,6 +464,11 @@ abstract class EducacensoTestCase extends TestCase
             $this->assertEquals($this->year, $registration->ano);
             $this->assertEquals(1, $registration->ultima_matricula);
         }
+    }
+
+    protected function schoolClassesInImportOrder(LegacySchool $legacySchool): Collection
+    {
+        return $legacySchool->schoolClasses->sortBy('cod_turma')->values();
     }
 
     protected function getPackageProviders($app): array
